@@ -1,0 +1,181 @@
+---
+const { currentPath } = Astro.props;
+const navLinks = [
+  { href: "/", label: "HOME" },
+  { href: "/about", label: "ABOUT" },
+  { href: "/portfolio-companies", label: "PORTFOLIO" },
+  { href: "/contact", label: "CONTACT" },
+];
+---
+
+<nav
+  id="navbar"
+  class="relative bg-white md:bg-transparent w-full transition-all duration-300 z-50"
+>
+  <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+    <a
+      href="/"
+      class="text-xl md:text-2xl font-bold transition-colors text-brand-dark"
+    >
+      <img
+        src="/logos/crocker-ventures-logo-stacked-red.webp"
+        alt="Crocker Ventures"
+        class="h-8 md:h-10"
+        data-sticky-img
+      />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="hidden md:flex items-center space-x-8">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class={`text-sm font-medium transition-colors duration-200 ${
+              currentPath === link.href
+                ? "text-brand-500"
+                : "text-brand-dark hover:text-brand-500"
+            }`}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <!-- Mobile Navigation Toggle -->
+    <button
+      id="mobile-menu-toggle"
+      class="md:hidden p-2 text-brand-dark"
+      aria-label="Toggle menu"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Drawer Overlay -->
+<div
+  id="mobile-drawer-overlay"
+  class="fixed inset-0 bg-black/80 z-40 hidden"
+  aria-hidden="true"
+></div>
+
+<!-- Mobile Drawer -->
+<div
+  id="mobile-drawer"
+  class="fixed top-0 right-0 h-full w-[300px] sm:w-[400px] bg-brand-dark z-50 p-8 transform translate-x-full transition-transform duration-300 ease-in-out"
+>
+  <button
+    id="mobile-drawer-close"
+    class="absolute right-4 top-4 text-white hover:text-gray-300"
+    aria-label="Close menu"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  </button>
+  <div class="flex flex-col mt-8">
+    {
+      navLinks.map((link) => (
+        <a
+          href={link.href}
+          class={`text-lg font-medium py-2 transition-colors duration-200 ${
+            currentPath === link.href
+              ? "text-brand-500"
+              : "text-white hover:text-gray-300"
+          }`}
+        >
+          <span class="px-6">{link.label}</span>
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const navbar = document.getElementById("navbar")!;
+  const mobileToggle = document.getElementById("mobile-menu-toggle")!;
+  const mobileDrawer = document.getElementById("mobile-drawer")!;
+  const mobileOverlay = document.getElementById("mobile-drawer-overlay")!;
+  const mobileClose = document.getElementById("mobile-drawer-close")!;
+  const stickyImg = navbar.querySelector("[data-sticky-img]") as HTMLImageElement;
+
+  let isOpen = false;
+
+  function openDrawer() {
+    isOpen = true;
+    mobileDrawer.classList.remove("translate-x-full");
+    mobileOverlay.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDrawer() {
+    isOpen = false;
+    mobileDrawer.classList.add("translate-x-full");
+    mobileOverlay.classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+
+  mobileToggle.addEventListener("click", openDrawer);
+  mobileClose.addEventListener("click", closeDrawer);
+  mobileOverlay.addEventListener("click", closeDrawer);
+
+  mobileDrawer.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeDrawer);
+  });
+
+  function handleScroll() {
+    const heroHeight = window.innerHeight;
+    const isSticky = window.scrollY > heroHeight - 100;
+
+    if (isSticky) {
+      navbar.classList.add("fixed", "top-0", "bg-brand-dark/80", "backdrop-blur-sm", "shadow-lg");
+      navbar.classList.remove("relative", "bg-white", "md:bg-transparent");
+
+      stickyImg.src = stickyImg.src.replace("stacked-red", "stacked-white");
+
+      navbar.querySelectorAll(".hidden.md\\:flex a").forEach((link) => {
+        const el = link as HTMLAnchorElement;
+        if (el.href.includes(window.location.pathname) || (window.location.pathname === "/" && el.getAttribute("href") === "/") || el.getAttribute("href") === window.location.pathname) {
+          el.classList.add("text-white");
+          el.classList.remove("text-brand-500", "text-brand-dark", "hover:text-brand-500");
+          el.classList.add("hover:text-white");
+        } else if (el.getAttribute("href") !== window.location.pathname) {
+          el.classList.add("text-gray-300", "hover:text-white");
+          el.classList.remove("text-brand-500", "text-brand-dark", "hover:text-brand-500");
+        }
+      });
+
+      mobileToggle.classList.add("text-white");
+      mobileToggle.classList.remove("text-brand-dark");
+    } else {
+      navbar.classList.remove("fixed", "top-0", "bg-brand-dark/80", "backdrop-blur-sm", "shadow-lg");
+      navbar.classList.add("relative", "bg-white", "md:bg-transparent");
+
+      stickyImg.src = stickyImg.src.replace("stacked-white", "stacked-red");
+
+      navbar.querySelectorAll(".hidden.md\\:flex a").forEach((link) => {
+        const el = link as HTMLAnchorElement;
+        if (el.getAttribute("href") === window.location.pathname || (window.location.pathname === "/" && el.getAttribute("href") === "/")) {
+          el.classList.add("text-brand-500");
+          el.classList.remove("text-white", "text-gray-300", "hover:text-white", "text-brand-dark");
+        } else {
+          el.classList.add("text-brand-dark", "hover:text-brand-500");
+          el.classList.remove("text-white", "text-gray-300", "hover:text-white", "text-brand-500");
+        }
+      });
+
+      mobileToggle.classList.add("text-brand-dark");
+      mobileToggle.classList.remove("text-white");
+    }
+  }
+
+  window.addEventListener("scroll", handleScroll);
+  handleScroll();
+</script>

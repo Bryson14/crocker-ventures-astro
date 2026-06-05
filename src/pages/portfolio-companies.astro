@@ -1,0 +1,33 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import NavBar from "../components/NavBar.astro";
+import PortfolioHeroSection from "../components/PortfolioHeroSection.astro";
+import ContentHeading from "../components/ContentHeading.astro";
+import CompanyGrid from "../components/CompanyGrid.astro";
+import { COMPANIES } from "../lib/company-data";
+
+const operatingCompanies = COMPANIES.filter((c) => c.companyType === "OPERATING");
+const investmentCompanies = COMPANIES.filter((c) => c.companyType === "INVESTMENT");
+---
+
+<Layout
+  title="Portfolio Companies - Crocker Ventures"
+  description="Crocker Ventures Portfolio Companies - Life Science and Healthcare Investment"
+  currentPath="/portfolio-companies"
+>
+  <div class="min-h-[80vh]">
+    <NavBar currentPath="/portfolio-companies" />
+    <PortfolioHeroSection />
+
+    <section>
+      <ContentHeading text="Operating Companies" />
+      <CompanyGrid companies={operatingCompanies} />
+    </section>
+
+    <section>
+      <ContentHeading text="Investment Companies" />
+      <CompanyGrid companies={investmentCompanies} />
+    </section>
+  </div>
+</Layout>

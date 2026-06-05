@@ -1,0 +1,74 @@
+---
+import type { CompanyInfo } from "../lib/company-data";
+
+interface Props {
+  company: CompanyInfo;
+}
+
+const { company } = Astro.props;
+const { name, logoAlt, logoWhite, backgroundImage, location, website, url, bio } = company;
+---
+
+<div
+  class="overflow-hidden bg-white shadow-md p-12"
+  style={`background-image: url(${backgroundImage}); background-size: cover; background-position: center;`}
+>
+  <div class="relative h-36">
+    <div class="absolute inset-0 flex items-center">
+      {url ? (
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          <img
+            src={logoWhite}
+            alt={logoAlt}
+            class="object-contain max-w-52 max-h-32 transition-transform duration-300 hover:scale-105"
+          />
+        </a>
+      ) : (
+        <img
+          src={logoWhite}
+          alt={logoAlt}
+          class="object-contain max-w-52 max-h-32"
+        />
+      )}
+    </div>
+  </div>
+
+  <div class="bg-transparent">
+    <div class="mb-4 text-xs font-light text-white">
+      {url ? (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block hover:underline"
+        >
+          <h3 class="font-light">{name}</h3>
+        </a>
+      ) : (
+        <h3 class="font-light">{name}</h3>
+      )}
+      <a
+        href={`https://maps.google.com/?q=${location}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block hover:underline"
+      >
+        {location}
+      </a>
+      {website && (url ? (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block hover:underline border-b border-b-white pb-2"
+        >
+          {website}
+        </a>
+      ) : (
+        <span class="inline-block border-b border-b-white pb-2">{website}</span>
+      ))}
+    </div>
+
+    <p class="text-white text-sm">{bio}</p>
+  </div>
+</div>

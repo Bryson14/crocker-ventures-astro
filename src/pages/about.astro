@@ -1,0 +1,25 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import NavBar from "../components/NavBar.astro";
+import AboutHeroSection from "../components/AboutHeroSection.astro";
+import AboutContentSection from "../components/AboutContentSection.astro";
+import ContentHeading from "../components/ContentHeading.astro";
+import PartnerCarousel from "../components/PartnerCarousel.astro";
+import AboutGaryCrockerSection from "../components/AboutGaryCrockerSection.astro";
+---
+
+<Layout
+  title="About - Crocker Ventures"
+  description="We are committed to identifying companies with strong intellectual property and significant growth potential."
+  currentPath="/about"
+>
+  <main class="min-h-[80vh]">
+    <NavBar currentPath="/about" />
+    <AboutHeroSection />
+    <AboutContentSection />
+    <ContentHeading text="The Crocker Venture Portfolio" />
+    <PartnerCarousel background="LIGHT" logos="DARK" />
+    <AboutGaryCrockerSection />
+  </main>
+</Layout>

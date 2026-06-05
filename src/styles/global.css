@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Raleway", sans-serif;
+
+  --color-brand-50: #fde8e6;
+  --color-brand-100: #fbd1cc;
+  --color-brand-200: #f6a399;
+  --color-brand-300: #f17566;
+  --color-brand-400: #ec4733;
+  --color-brand-500: #961b04;
+  --color-brand-600: #781503;
+  --color-brand-700: #5a1002;
+  --color-brand-800: #3c0b02;
+  --color-brand-900: #1e0501;
+  --color-brand: #961b04;
+  --color-brand-dark: #282828;
+
+  --animate-loader: spin 1s linear infinite;
+  --animate-ellipsis: ellipsis 1.5s infinite;
+  --animate-dash: dash 2s ease-in-out infinite;
+}
+
+@keyframes ellipsis {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dash {
+  0% {
+    stroke-dashoffset: 400;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 400;
+  }
+}
+
+/*
+  Tiny custom utilities that the original site used.
+  Tailwind v4 applies `box-sizing: border-box` and `border-color` by default,
+  so we only need the body background/text fallback.
+*/
+body {
+  background-color: white;
+  color: #0a0a0a;
+}

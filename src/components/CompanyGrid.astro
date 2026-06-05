@@ -1,0 +1,14 @@
+---
+import type { CompanyInfo } from "../lib/company-data";
+import CompanyCard from "./CompanyCard.astro";
+
+interface Props {
+  companies: CompanyInfo[];
+}
+
+const { companies } = Astro.props;
+---
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full">
+  {companies.map((company) => <CompanyCard company={company} />)}
+</div>

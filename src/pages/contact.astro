@@ -1,0 +1,32 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import NavBar from "../components/NavBar.astro";
+import ContactHeroSection from "../components/ContactHeroSection.astro";
+---
+
+<Layout
+  title="Contact - Crocker Ventures"
+  description="Contact Crocker Ventures - Life Science and Healthcare Investment Firm"
+  currentPath="/contact"
+>
+  <div class="min-h-[80vh]">
+    <NavBar currentPath="/contact" />
+    <ContactHeroSection />
+    <div class="text-center m-12">
+      <h2 class="text-brand font-bold text-lg">Location</h2>
+      <p>
+        2825 E Cottonwood Parkway
+        <br />
+        Suite 330
+        <br />
+        Salt Lake City, UT 84121
+      </p>
+    </div>
+    <hr />
+    <div class="text-center m-12">
+      <h2 class="text-brand font-bold text-lg">Phone</h2>
+      <p>801.702.8580</p>
+    </div>
+  </div>
+</Layout>

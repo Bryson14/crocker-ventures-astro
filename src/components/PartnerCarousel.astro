@@ -1,0 +1,107 @@
+---
+import { COMPANIES } from "../lib/company-data";
+
+export interface Props {
+  background: "DARK" | "LIGHT";
+  logos: "DARK" | "LIGHT";
+}
+
+const { background = "DARK", logos = "LIGHT" } = Astro.props;
+
+const visibleCompanies = COMPANIES.filter((c) =>
+  logos === "DARK" ? c.logoDark : c.logoWhite
+);
+---
+
+<section
+  class={`py-8 md:py-12 lg:py-16 ${
+    background === "DARK" ? "bg-brand-dark" : "bg-gray-50"
+  }`}
+  id="portfolio"
+>
+  <div class="container mx-auto px-4">
+    <div class="relative" id="partner-carousel-container">
+      <div class="overflow-hidden" id="partner-carousel-viewport">
+        <div class="flex -ml-2 md:-ml-4" id="partner-carousel-track">
+          {visibleCompanies.map((company) => (
+            <div class="pl-2 md:pl-4 min-w-0 shrink-0 grow-0 basis-1/2 md:basis-1/3 lg:basis-1/5">
+              <div class="relative w-32 md:w-40 lg:w-48 h-16 md:h-20 lg:h-24 mx-auto">
+                <div class="absolute inset-0 rounded" class:list={[background === "DARK" ? "bg-brand-dark" : "bg-transparent"]}></div>
+                <div class="relative flex items-center justify-center w-full h-full">
+                  <span class="sr-only">{company.name}</span>
+                  <img
+                    src={logos === "DARK" ? company.logoDark : company.logoWhite}
+                    alt={company.logoAlt}
+                    class="max-w-full max-h-full object-contain p-2"
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <button
+        id="partner-carousel-prev"
+        class="absolute -left-3 md:-left-6 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-white/30 backdrop-blur-sm hover:bg-white/40 border border-white flex items-center justify-center opacity-0 transition-opacity duration-300"
+        aria-label="Previous slide"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <button
+        id="partner-carousel-next"
+        class="absolute -right-3 md:-right-6 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-white/30 backdrop-blur-sm hover:bg-white/40 border border-white flex items-center justify-center opacity-0 transition-opacity duration-300"
+        aria-label="Next slide"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import EmblaCarousel from "embla-carousel";
+  import Autoplay from "embla-carousel-autoplay";
+
+  const container = document.getElementById("partner-carousel-container");
+  const viewport = document.getElementById("partner-carousel-viewport");
+  const prevBtn = document.getElementById("partner-carousel-prev");
+  const nextBtn = document.getElementById("partner-carousel-next");
+
+  if (container && viewport) {
+    const embla = EmblaCarousel(
+      viewport,
+      {
+        align: "start",
+        loop: true,
+        skipSnaps: false,
+        dragFree: true,
+      },
+      [Autoplay({ delay: 2000, stopOnInteraction: false })]
+    );
+
+    if (prevBtn && nextBtn) {
+      prevBtn.addEventListener("click", () => embla.scrollPrev());
+      nextBtn.addEventListener("click", () => embla.scrollNext());
+
+      container.addEventListener("mouseenter", () => {
+        prevBtn.classList.remove("opacity-0");
+        nextBtn.classList.remove("opacity-0");
+        prevBtn.classList.add("opacity-100");
+        nextBtn.classList.add("opacity-100");
+      });
+
+      container.addEventListener("mouseleave", () => {
+        prevBtn.classList.remove("opacity-100");
+        nextBtn.classList.remove("opacity-100");
+        prevBtn.classList.add("opacity-0");
+        nextBtn.classList.add("opacity-0");
+      });
+    }
+  }
+</script>
