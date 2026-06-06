@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "crocker-ventures-astro",
+  // Set this to today's date
+  "compatibility_date": "2026-05-18",
+  "account_id": "4cb2ba2c46032a15d574024f631bba64",
+  "assets": {
+    "directory": "./dist"
+  }
+}
